@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="CyberShield small-business cybersecurity risk assessment tool"
+    />
+    <title>CyberShield | Risk Assessment</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">C</span
+        ><span>CyberShield<small>SME Risk Assessment</small></span>
+      </div>
+      <nav>
+        <a class="nav-link active" href="#dashboard" data-view="dashboard"
+          >▦ <span>Dashboard</span></a
+        >
+        <a class="nav-link" href="#assessment" data-view="assessment"
+          >＋ <span>New assessment</span></a
+        >
+        <a class="nav-link" href="#risks" data-view="risks"
+          >◈ <span>Risk register</span></a
+        >
+        <a class="nav-link" href="#guidance" data-view="guidance"
+          >✓ <span>Mitigation guide</span></a
+        >
+        <a class="nav-link" href="#about" data-view="about"
+          >ⓘ <span>About project</span></a
+        >
+      </nav>
+      <div class="sidebar-note">
+        <strong>Security reminder</strong>
+        <p>
+          This tool supports awareness and prioritisation. It is not a
+          substitute for a professional security audit.
+        </p>
+      </div>
+      <div class="sidebar-foot">BCA Cybersecurity Minor Project</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">SMALL BUSINESS SECURITY</p>
+          <h1 id="page-title">Dashboard</h1>
+        </div>
+        <div class="top-actions">
+          <span class="status-dot"></span><span>Local demo mode</span
+          ><button class="button button-primary" data-go="assessment">
+            ＋ New assessment
+          </button>
+        </div>
+      </header>
+
+      <section class="view active" id="dashboard">
+        <div class="welcome">
+          <div>
+            <p class="eyebrow light">CYBER RISK OVERVIEW</p>
+            <h2>Make smarter security decisions.</h2>
+            <p>
+              Identify common threats, understand their potential impact and
+              prioritise practical safeguards.
+            </p>
+            <button class="button button-light" data-go="assessment">
+              Start an assessment <span>→</span>
+            </button>
+          </div>
+          <div class="welcome-art" aria-hidden="true">
+            <div class="shield">✓</div>
+            <span class="orbit orbit-one"></span
+            ><span class="orbit orbit-two"></span>
+          </div>
+        </div>
+        <div class="stat-grid">
+          <article class="stat-card">
+            <span class="stat-icon purple">◈</span>
+            <p>Total assessed risks</p>
+            <strong id="total-risks">0</strong><small>Saved assessments</small>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon red">!</span>
+            <p>Critical risks</p>
+            <strong id="critical-risks">0</strong
+            ><small>Need immediate attention</small>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon amber">↗</span>
+            <p>High risks</p>
+            <strong id="high-risks">0</strong
+            ><small>Prioritise mitigation</small>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon green">✓</span>
+            <p>Businesses assessed</p>
+            <strong id="business-count">0</strong
+            ><small>Unique business profiles</small>
+          </article>
+        </div>
+        <div class="content-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">LATEST ACTIVITY</p>
+                <h3>Recent assessments</h3>
+              </div>
+              <button class="text-button" data-go="risks">View all →</button>
+            </div>
+            <div id="recent-list" class="recent-list">
+              <div class="empty-state">
+                <span>◈</span><strong>No assessments yet</strong>
+                <p>Create your first assessment to see results here.</p>
+              </div>
+            </div>
+          </article>
+          <article class="panel framework-panel">
+            <p class="eyebrow">REFERENCE FRAMEWORK</p>
+            <h3>NIST CSF 2.0</h3>
+            <p class="muted">
+              The project uses the six NIST Cybersecurity Framework functions as
+              a reference for organising cybersecurity activities.
+            </p>
+            <div class="framework-list">
+              <span>01 <b>Govern</b></span
+              ><span>02 <b>Identify</b></span
+              ><span>03 <b>Protect</b></span
+              ><span>04 <b>Detect</b></span
+              ><span>05 <b>Respond</b></span
+              ><span>06 <b>Recover</b></span>
+            </div>
+            <a
+              href="https://www.nist.gov/cyberframework"
+              target="_blank"
+              rel="noopener"
+              >Explore NIST CSF ↗</a
+            >
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="assessment">
+        <div class="section-intro">
+          <p class="eyebrow">RISK EVALUATION</p>
+          <h2>Create a new assessment</h2>
+          <p>
+            Describe a business and score a possible cybersecurity risk using
+            likelihood × impact.
+          </p>
+        </div>
+        <form id="assessment-form" class="panel form-panel">
+          <div class="form-section">
+            <div class="section-number">01</div>
+            <div class="form-content">
+              <h3>Business information</h3>
+              <p class="muted">
+                Use a real business only with permission, or enter a fictional
+                case-study business.
+              </p>
+              <div class="field-grid">
+                <label
+                  >Business name<input
+                    id="business"
+                    required
+                    maxlength="80"
+                    placeholder="e.g. Sunrise Retail Store" /></label
+                ><label
+                  >Business type<select id="business-type">
+                    <option>Retail</option>
+                    <option>Healthcare</option>
+                    <option>Education</option>
+                    <option>Professional services</option>
+                    <option>Food and hospitality</option>
+                    <option>Other</option>
+                  </select></label
+                >
+              </div>
+            </div>
+          </div>
+          <div class="form-section">
+            <div class="section-number">02</div>
+            <div class="form-content">
+              <h3>Identify the risk</h3>
+              <div class="field-grid">
+                <label
+                  >Threat category<select id="threat">
+                    <option>Phishing</option>
+                    <option>Ransomware</option>
+                    <option>Insider threat</option>
+                    <option>Weak passwords</option>
+                    <option>Data breach</option>
+                    <option>Device loss or theft</option>
+                    <option>Unpatched software</option>
+                    <option>Service disruption</option>
+                  </select></label
+                ><label
+                  >Asset affected<input
+                    id="asset"
+                    required
+                    maxlength="100"
+                    placeholder="e.g. Customer records"
+                /></label>
+              </div>
+              <label
+                >Risk description<textarea
+                  id="description"
+                  rows="3"
+                  maxlength="500"
+                  placeholder="Describe the situation and possible business consequences."
+                  required
+                ></textarea>
+              </label>
+            </div>
+          </div>
+          <div class="form-section">
+            <div class="section-number">03</div>
+            <div class="form-content">
+              <h3>Evaluate likelihood and impact</h3>
+              <p class="muted">
+                Choose a score from 1 (very low) to 5 (very high). These are
+                project-defined ratings.
+              </p>
+              <div class="score-grid">
+                <label
+                  >Likelihood <output id="likelihood-value">3</output
+                  ><input
+                    id="likelihood"
+                    type="range"
+                    min="1"
+                    max="5"
+                    value="3" /></label
+                ><label
+                  >Impact <output id="impact-value">3</output
+                  ><input id="impact" type="range" min="1" max="5" value="3"
+                /></label>
+              </div>
+              <div class="live-score">
+                <div>
+                  <span class="eyebrow light">LIVE RISK SCORE</span
+                  ><strong id="live-score">9 / 25</strong>
+                </div>
+                <span id="live-level" class="risk-pill medium">MEDIUM</span>
+              </div>
+              <div class="scale-note">
+                <span>1–4 Low</span><span>5–9 Medium</span
+                ><span>10–16 High</span><span>17–25 Critical</span>
+              </div>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="reset" class="button button-quiet">Clear form</button
+            ><button type="submit" class="button button-primary">
+              Save assessment →
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="view" id="risks">
+        <div class="section-intro">
+          <p class="eyebrow">ASSESSMENT RECORDS</p>
+          <h2>Risk register</h2>
+          <p>Review, filter, export or remove saved assessment records.</p>
+        </div>
+        <div class="panel">
+          <div class="toolbar">
+            <input
+              id="search"
+              placeholder="Search business or threat…"
+              aria-label="Search assessments"
+            /><select id="filter-level" aria-label="Filter by risk level">
+              <option value="All">All risk levels</option>
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
+              <option>Critical</option></select
+            ><button class="button button-secondary" id="export-csv">
+              Export CSV ↓
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Business / Asset</th>
+                  <th>Threat</th>
+                  <th>Likelihood</th>
+                  <th>Impact</th>
+                  <th>Score</th>
+                  <th>Risk level</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="risk-table">
+                <tr>
+                  <td colspan="7" class="table-empty">
+                    No saved assessments. Create one to get started.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="guidance">
+        <div class="section-intro">
+          <p class="eyebrow">SECURITY BEST PRACTICES</p>
+          <h2>Mitigation guide</h2>
+          <p>
+            Practical safeguards that small businesses can adopt to reduce
+            common cybersecurity risks.
+          </p>
+        </div>
+        <div class="guidance-grid">
+          <article class="guide-card">
+            <span class="guide-icon">✉</span>
+            <h3>Phishing</h3>
+            <p>
+              Train employees to check sender details, unexpected requests and
+              links. Provide a clear way to report suspicious messages.
+            </p>
+            <span class="tag">Awareness training</span>
+          </article>
+          <article class="guide-card">
+            <span class="guide-icon">▣</span>
+            <h3>Ransomware</h3>
+            <p>
+              Keep tested offline or isolated backups, update systems, use
+              endpoint protection and prepare an incident response plan.
+            </p>
+            <span class="tag">Backups & response</span>
+          </article>
+          <article class="guide-card">
+            <span class="guide-icon">♙</span>
+            <h3>Insider threats</h3>
+            <p>
+              Apply least privilege, review access regularly, separate duties
+              where practical and remove access when roles change.
+            </p>
+            <span class="tag">Access control</span>
+          </article>
+          <article class="guide-card">
+            <span class="guide-icon">⌑</span>
+            <h3>Weak passwords</h3>
+            <p>
+              Use long unique passwords with a reputable password manager and
+              enable multi-factor authentication (MFA).
+            </p>
+            <span class="tag">MFA & passwords</span>
+          </article>
+          <article class="guide-card">
+            <span class="guide-icon">◉</span>
+            <h3>Data breach</h3>
+            <p>
+              Limit collection of sensitive data, encrypt it where appropriate,
+              restrict access and maintain an incident reporting process.
+            </p>
+            <span class="tag">Data protection</span>
+          </article>
+          <article class="guide-card">
+            <span class="guide-icon">↻</span>
+            <h3>Unpatched software</h3>
+            <p>
+              Maintain an inventory, enable supported automatic updates and
+              prioritise fixes for actively exploited vulnerabilities.
+            </p>
+            <span class="tag">Patch management</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="about">
+        <div class="section-intro">
+          <p class="eyebrow">PROJECT INFORMATION</p>
+          <h2>About CyberShield</h2>
+          <p>
+            A learning project demonstrating a structured approach to
+            small-business cyber risk assessment.
+          </p>
+        </div>
+        <article class="panel about-panel">
+          <h3>Project objectives</h3>
+          <ul>
+            <li>
+              Identify common cybersecurity risks affecting small and medium
+              enterprises.
+            </li>
+            <li>
+              Organise assessment activities with reference to the NIST
+              Cybersecurity Framework.
+            </li>
+            <li>Rank risks using a simple likelihood and impact metric.</li>
+            <li>Recommend practical mitigation measures.</li>
+            <li>Support discussion of different business case studies.</li>
+          </ul>
+          <h3>Method and limitations</h3>
+          <p>
+            The risk score is calculated as likelihood × impact. Each input is
+            rated from 1 to 5. The thresholds shown in this application are an
+            illustrative project-defined scale, not an official NIST rating
+            system. Results depend on the accuracy of information entered and
+            should not be treated as a certified audit.
+          </p>
+          <h3>Data storage</h3>
+          <p>
+            Records are saved in this browser using localStorage. They are not
+            uploaded to a server. Clearing browser data may remove saved
+            assessments. Do not enter real passwords, personal information or
+            confidential business data.
+          </p>
+          <h3>References</h3>
+          <ul>
+            <li>
+              <a
+                href="https://www.nist.gov/cyberframework"
+                target="_blank"
+                rel="noopener"
+                >NIST Cybersecurity Framework 2.0</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.cisa.gov/secure-our-world"
+                target="_blank"
+                rel="noopener"
+                >CISA – Secure Our World</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.cisa.gov/stopransomware"
+                target="_blank"
+                rel="noopener"
+                >CISA – StopRansomware</a
+              >
+            </li>
+          </ul>
+        </article>
+      </section>
+      <footer>
+        CyberShield · Educational BCA Cybersecurity Minor Project ·
+        <span id="year"></span>
+      </footer>
+    </main>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="js/script.js"></script>
+  </body>
+</html>
